@@ -4,8 +4,8 @@ import matplotlib.pyplot as plt
 class ASADModelClass:
 
     def __init__(self, par=None):
-    
-        par = dict(
+
+        self.par = dict(
             ybar    = 1.0,
             pi_star = 0.02,
             b       = 0.6,
@@ -15,7 +15,8 @@ class ASADModelClass:
             phi     = 0.6
         )
 
-        self.par = par.copy()
+        if par is not None:
+            self.par.update(par)
 
     def _alpha_z(self, v):
 
